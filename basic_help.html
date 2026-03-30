@@ -1,0 +1,56 @@
+<html>
+<body>
+    <h1>Tiny BASIC Reference Guide</h1>
+    <p>This minimal text editor includes an embedded, safe, and case-insensitive Tiny BASIC engine.</p>
+    
+    <h3>Structure</h3>
+    <p>Every line must begin with a unique integer line number (e.g. <code>10 PRINT "Hi"</code>). Execution proceeds from the lowest number upwards.</p>
+    
+    <h3>Variables & Expressions</h3>
+    <ul>
+        <li>Variables are dynamically created, store numbers (including decimals) or strings, and must be valid uppercase names (e.g. <code>A</code>, <code>X1</code>, <code>NAME$</code>). Lowercase is auto-converted.</li>
+        <li><strong>Arrays</strong>: Supported natively via parentheses limits! (e.g. <code>LET A(1) = 5</code>). Arrays are seamlessly and automatically dynamically mapped.</li>
+        <li>Variables initialize to <code>0</code> (or <code>0.0</code>) if queried before assignment.</li>
+        <li>String variables optionally end with <code>$</code> (e.g. <code>LET MSG$ = "Hello"</code>), fully supporting concatenation.</li>
+        <li>Math operations supported: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>^</code></li>
+        <li>Built-in numeric functions: <code>SIN(x)</code>, <code>COS(x)</code>, <code>TAN(x)</code>, <code>SQRT(x)</code>, <code>ABS(x)</code>, <code>INT(x)</code>, <code>RND(N)</code>, <code>POINT(x, y)</code>, <code>SHELL("cmd")</code>. Safe subset (ls, ps, echo, etc) only!</li>
+        <li>Built-in string functions: <code>LEN(s$)</code>, <code>STR(n)</code>, <code>VAL(s$)</code>, <code>CHR(n)</code>, <code>ASC(s$)</code>, <code>LEFT$(s$, n)</code>, <code>RIGHT$(s$, n)</code>, <code>MID$(s$, start, [length])</code>, <code>UPPER$(s$)</code>, <code>LOWER$(s$)</code>.</li>
+        <li>Logical comparisons: <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>AND</code>, <code>OR</code>, <code>NOT</code></li>
+    </ul>
+
+    <h3>Commands</h3>
+    <ul>
+        <li><strong>PRINT</strong>: Prints a literal string (<code>PRINT "Hello"</code>) or an evaluated mathematical expression (<code>PRINT A + 5</code>).</li>
+        <li><strong>LET</strong>: Assigns an expression to a variable. (<code>LET A = 10 * 2</code>).</li>
+        <li><strong>INPUT</strong>: Suspends execution to request user input. Optionally takes a prompt string at the beginning. (<code>INPUT "PROMPT"; A</code>).</li>
+        <li><strong>GOTO</strong>: Jumps execution to a specified line number. (<code>GOTO 20</code>). <em>Infinite loops will abort after 40,000 operations.</em></li>
+        <li><strong>IF ... THEN</strong>: Evaluates a condition. If it is non-zero (True), it executes the statement following THEN. Wait, if THEN is followed by a number, it acts as a GOTO. (<code>IF X &lt; 5 THEN 10</code> or <code>IF X == 1 THEN PRINT "One"</code>)</li>
+        <li><strong>FOR ... TO ... STEP</strong>: Initializes a loop block. Iterates a tracked variable towards a target value. (<code>FOR I = 1 TO 10 STEP 2</code>). STEP is explicitly optional.</li>
+        <li><strong>NEXT</strong>: Evaluates the tracked variable against the target and loops. (<code>NEXT I</code>).</li>
+        <li><strong>GOSUB</strong> & <strong>RETURN</strong>: Drops a breadcrumb on the execution stack and jumps to a specific line subroutine. Return pops back!</li>
+        <li><strong>SLEEP ms</strong>: Pauses program execution for a specified number of milliseconds (e.g. <code>SLEEP 500</code>).</li>
+        <li><strong>EXEC</strong>: Dynamically evaluates and executes a calculated string expression natively as a live Tiny BASIC command. (<code>EXEC "PRINT 5"</code>).</li>
+        <li><strong>BREAK</strong>: Suspends execution and allows for dynamic editing of active variables in the output screen.</li>
+        <li><strong>DATA</strong> / <strong>READ</strong> / <strong>RESTORE</strong>: Array storage elements.</li>
+        <li><strong>ON GOTO</strong>: Jumps execution sequentially (<code>ON X GOTO 10, 20, 30</code>).</li>
+        <li><strong>DIM</strong>: Pre-allocates native arrays implicitly (<code>DIM A(10, 10)</code>). Multidimensional assignments supported seamlessly!</li>
+        <li><strong>Multistate lines</strong>: Colons separate multiple commands concurrently! (<code>A=1: B=2</code>). The LET prefix is entirely optional!</li>
+        <li><strong>GRAPHICS w, h</strong>: Initializes a double-vertical resolution pixel framebuffer (<code>GRAPHICS 30, 20</code>). <em>Clears canvas automatically on CLS.</em></li>
+        <li><strong>PLOT x, y, c$</strong>: Plots a pixel ON at 1-based coordinates.</li>
+        <li><strong>LINE x1, y1, x2, y2, c$</strong>: Draws a line between two points.</li>
+        <li><strong>RECT x1, y1, x2, y2, c$</strong>: Draws a rectangle outline between two points.</li>
+        <li><strong>CIRCLE x, y, r, c$</strong>: Draws a circle outline around coordinate center mapping radius r natively.</li>
+        <li><strong>FILL c$</strong>: Fills the entire framebuffer with a color (0 or 1). (e.g. <code>FILL 1</code>).</li>
+        <li><strong>CLEAR x1, y1, x2, y2</strong>: Clears all pixels and text within a rectangular region.</li>
+        <li><strong>TEXT x, y, str$</strong>: Overlays exact 1x2 characters directly onto pixel grids natively.</li>
+        <li><strong>RENDER</strong>: Converts framebuffer data into standard Unicode block representations (▀ ▄ █) directly into output.</li>
+        <li><strong>END</strong>: Immediately halts execution.</li>
+    </ul>
+
+    <hr>
+    <form action="/edit" method="GET">
+        <input type="hidden" name="file" value="{{escaped_file}}">
+        <input type="submit" value="Back to Editor">
+    </form>
+</body>
+</html>

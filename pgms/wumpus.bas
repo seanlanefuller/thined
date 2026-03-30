@@ -1,0 +1,90 @@
+10 REM --- HUNT THE WUMPUS (Arrays & RND rewrite) ---
+20 CLS
+30 PRINT "Generating random 20-Room cave network..."
+40 LET I = 1
+50 IF I > 20 THEN 140
+60 LET P = I - 1
+70 IF P < 1 THEN LET P = 20
+80 LET N = I + 1
+90 IF N > 20 THEN LET N = 1
+100 LET C1(I) = P
+110 LET C2(I) = N
+120 LET C3(I) = RND(20)
+130 LET I = I + 1
+135 GOTO 50
+140 REM Place Entities (Wumpus, Bats, Pits)
+150 LET W = RND(20)
+160 LET P1 = RND(20)
+170 LET P2 = RND(20)
+180 LET B1 = RND(20)
+190 LET B2 = RND(20)
+200 LET PLAYER = 1
+205 IF PLAYER == W THEN LET PLAYER = RND(20)
+210 LET ARROWS = 5
+220 REM Hazard Warnings & Main Loop
+230 PRINT " "
+240 PRINT "----------------------------------------"
+250 IF PLAYER == W THEN 640
+260 IF PLAYER == P1 THEN 670
+270 IF PLAYER == P2 THEN 670
+280 IF PLAYER == B1 THEN 700
+290 IF PLAYER == B2 THEN 700
+300 PRINT "You are in room: "
+310 PRINT PLAYER
+320 PRINT "Tunnels lead to: "
+330 PRINT C1(PLAYER)
+340 PRINT C2(PLAYER)
+350 PRINT C3(PLAYER)
+360 IF C1(PLAYER) == W THEN PRINT "I smell a Wumpus..."
+370 IF C2(PLAYER) == W THEN PRINT "I smell a Wumpus..."
+380 IF C3(PLAYER) == W THEN PRINT "I smell a Wumpus..."
+390 IF C1(PLAYER) == P1 THEN PRINT "I feel a draft..."
+400 IF C2(PLAYER) == P1 THEN PRINT "I feel a draft..."
+410 IF C3(PLAYER) == P1 THEN PRINT "I feel a draft..."
+420 IF C1(PLAYER) == B1 THEN PRINT "Bats nearby..."
+430 IF C2(PLAYER) == B1 THEN PRINT "Bats nearby..."
+440 IF C3(PLAYER) == B1 THEN PRINT "Bats nearby..."
+450 PRINT "1: Move   2: Shoot   3: Break (Cheat)"
+460 INPUT A
+470 IF A == 1 THEN 510
+480 IF A == 2 THEN 740
+490 IF A == 3 THEN 910
+500 GOTO 450
+510 PRINT "Move to which room?"
+520 INPUT M
+530 IF M == C1(PLAYER) THEN 570
+540 IF M == C2(PLAYER) THEN 570
+550 IF M == C3(PLAYER) THEN 570
+560 PRINT "Not a valid adjacent room!"
+565 GOTO 510
+570 LET PLAYER = M
+580 GOTO 230
+640 PRINT "CHOMP! The Wumpus ate you!"
+650 GOTO 1000
+670 PRINT "YYYIIIIEEEE... Fell in a pit!"
+680 GOTO 1000
+700 PRINT "Super Bat snatch! You are carried away!"
+710 LET PLAYER = RND(20)
+720 GOTO 230
+740 PRINT "Shoot into which room?"
+750 INPUT S
+760 IF S == C1(PLAYER) THEN 790
+770 IF S == C2(PLAYER) THEN 790
+780 IF S == C3(PLAYER) THEN 790
+785 PRINT "Not a valid adjacent room!"
+788 GOTO 740
+790 LET ARROWS = ARROWS - 1
+800 IF S == W THEN 870
+810 PRINT "Missed!"
+820 IF ARROWS < 1 THEN 890
+830 PRINT "The Wumpus woke up and moved!"
+840 LET W = C1(W)
+850 GOTO 230
+870 PRINT "AHA! You got the Wumpus! YOU WIN!"
+880 GOTO 1000
+890 PRINT "You ran out of arrows and starved..."
+900 GOTO 1000
+910 BREAK
+920 GOTO 230
+1000 PRINT "GAME OVER"
+1010 END
